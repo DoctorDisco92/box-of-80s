@@ -5,6 +5,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version for the zip name (for example 1.0.0)"
+        default: "1.0.0"
 
 permissions:
   contents: write
@@ -26,13 +31,19 @@ jobs:
           python sdk/tools/build.py sdk/plugins/BoxOf80s
       - name: Make the SDK zip
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${{ github.event.inputs.version }}"
+          [ -n "$VERSION" ] || VERSION="${GITHUB_REF_NAME#v}"
           OUT="$PWD/Box-of-80s-${VERSION}-mpc-sdk.zip"
           cd sdk/plugins/BoxOf80s/build
           cp "$GITHUB_WORKSPACE/LICENSE" "DoctorDisco92 - VST - Box of 80s/LICENSE"
           zip -r "$OUT" "DoctorDisco92 - VST - Box of 80s"
           unzip -l "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box-of-80s-sdk-zip
+          path: Box-of-80s-*-mpc-sdk.zip
       - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
