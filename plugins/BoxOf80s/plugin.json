@@ -1,0 +1,47 @@
+{
+  "name": "Box of 80s",
+  "manufacturer": "DoctorDisco92",
+  "version": "1.0.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "BxEi",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Box80s",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "In Gain"
+    },
+    {
+      "parameter": 0,
+      "label": "Volume"
+    },
+    {
+      "parameter": 9,
+      "label": "Rvb Lvl"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 2,
+      "label": "Mode"
+    },
+    {
+      "parameter": 10,
+      "label": "Rvb Dec"
+    },
+    {
+      "parameter": 17,
+      "label": "Dly Time"
+    }
+  ],
+  "file32": "VST/box-of-80s-arm32.so",
+  "file64": "VST/box-of-80s-arm64.so",
+  "description": "An 80s rack-tone amp-in-a-box: four-mode preamp with chorus and a Hi-Z compensation switch, a three-mode stereo reverb, a dual echo delay and a strobe-style tuner.",
+  "author": "DoctorDisco92",
+  "url": "",
+  "license": "MIT"
+}

@@ -1,0 +1,252 @@
+{
+ "kit": {
+  "theme": "cyan",
+  "accent": "ff55c3ec"
+ },
+ "qlinkGroups": "columns",
+ "style": {
+  "background": "ff121417",
+  "accent": "ff55c3ec",
+  "text": "ffffffff",
+  "muted": "ffa6b4be"
+ },
+ "pages": [
+  {
+   "name": "ROCKMAN",
+   "background": "page_rock.png",
+   "art": [
+    {
+     "image": "mode_leds.png",
+     "x": 616,
+     "y": 56,
+     "w": 150,
+     "h": 210,
+     "param": "Mode",
+     "frames": 4
+    },
+    {
+     "image": "chorus_led.png",
+     "x": 766,
+     "y": 144,
+     "w": 48,
+     "h": 48,
+     "param": "Chorus",
+     "frames": 2
+    }
+   ],
+   "controls": [
+    {
+     "param": "Input Gain",
+     "widget": "fader"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Mode",
+     "widget": "switch"
+    },
+    {
+     "param": "Volume",
+     "widget": "fader"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Output",
+     "widget": "switch"
+    },
+    {
+     "param": "Chorus",
+     "widget": "switch"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Input",
+     "widget": "switch"
+    },
+    {
+     "param": "Hi-Z",
+     "widget": "switch"
+    },
+    "empty",
+    "empty",
+    "empty"
+   ]
+  },
+  {
+   "name": "REVERB",
+   "background": "page_reverb.png",
+   "art": [
+    {
+     "image": "reverb_strip.png",
+     "x": 663,
+     "y": 45,
+     "w": 598,
+     "h": 400,
+     "param": "Rvb Mode",
+     "frames": 3
+    }
+   ],
+   "controls": [
+    {
+     "param": "Reverb",
+     "widget": "switch"
+    },
+    {
+     "param": "Rvb Decay",
+     "widget": "knob"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Rvb Mode",
+     "widget": "switch"
+    },
+    {
+     "param": "Rvb Tone",
+     "widget": "knob"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Rvb Level",
+     "widget": "fader"
+    },
+    {
+     "param": "Rvb Mod",
+     "widget": "knob"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Pre-Delay",
+     "widget": "knob"
+    },
+    {
+     "param": "Rvb HPF",
+     "widget": "knob"
+    },
+    "empty",
+    "empty"
+   ]
+  },
+  {
+   "name": "DELAY",
+   "background": "page_delay.png",
+   "art": [
+    {
+     "image": "delay_pic.png",
+     "x": 983,
+     "y": 45,
+     "w": 278,
+     "h": 558
+    }
+   ],
+   "controls": [
+    {
+     "param": "Delay",
+     "widget": "switch"
+    },
+    {
+     "param": "Dly Feedback",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly HPF",
+     "widget": "knob"
+    },
+    "empty",
+    {
+     "param": "Rhythm",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Dly Level",
+     "widget": "fader"
+    },
+    {
+     "param": "Dly Tone",
+     "widget": "knob"
+    },
+    "empty",
+    {
+     "param": "Dly Time",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Rate",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Saturate",
+     "widget": "knob"
+    },
+    "empty",
+    {
+     "param": "Tempo",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Depth",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Hold",
+     "widget": "switch"
+    },
+    "empty"
+   ]
+  },
+  {
+   "name": "TUNER",
+   "background": "page_tuner.png",
+   "art": [
+    {
+     "image": "strobe_strip.png",
+     "x": 663,
+     "y": 45,
+     "w": 598,
+     "h": 200,
+     "param": "Strobe Phase",
+     "frames": 17
+    }
+   ],
+   "controls": [
+    {
+     "param": "Tuner",
+     "widget": "switch"
+    },
+    {
+     "param": "Tuner Note",
+     "widget": "knob"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Ref Pitch",
+     "widget": "knob"
+    },
+    {
+     "param": "Tuner Cents",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Tuner Mute",
+     "widget": "switch"
+    },
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty"
+   ]
+  }
+ ]
+}

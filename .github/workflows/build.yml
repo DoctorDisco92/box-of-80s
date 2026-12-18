@@ -1,0 +1,31 @@
+name: Build Box of 80s
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the MPC Plugin Builder SDK
+        run: git clone --depth 1 https://github.com/inmusic-software/mpc-plugin-builder-sdk.git sdk
+      - name: Copy the plugin into the SDK
+        run: |
+          mkdir -p sdk/plugins
+          cp -r plugins/BoxOf80s sdk/plugins/BoxOf80s
+      - name: Build (arm32 + arm64), run the conformance test and validate
+        run: python sdk/tools/build.py sdk/plugins/BoxOf80s
+      - name: Package
+        run: python sdk/tools/package.py sdk/plugins/BoxOf80s
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box-of-80s
+          path: |
+            sdk/plugins/BoxOf80s/dist/*.zip
+            sdk/plugins/BoxOf80s/build/*VST*
