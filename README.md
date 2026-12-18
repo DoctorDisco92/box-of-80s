@@ -6,7 +6,7 @@ made with the MPC Key 37 (gen 1) in mind. Manufacturer: DoctorDisco92.
 
 ## What is in the box
 
-- **ROCKMAN page** – an 80s rack-style preamp with four modes (CLN1, CLN2, EDGE, DIST), Input Gain, Volume,
+- **PREAMP page** – an 80s rack-style preamp with four modes (CLN1, CLN2, EDGE, DIST), Input Gain, Volume,
   a stereo chorus (mono/stereo output), and a **Hi-Z** switch. The pedal graphic is touchable: two sliders
   (Volume, Input Gain), the chorus button under the chorus LED, and four footswitches that select a mode directly.
   The LEDs follow the active mode.
@@ -62,3 +62,9 @@ python plugins/BoxOf80s/art/make_skin.py --sdk sdk --params <params.json from ho
 - `plugins/BoxOf80s/ui.json`, `art/` – sources for the skin and artwork
 
 MIT licensed.
+
+## Releases and the Open MPC catalogue
+
+Pushing a tag like `v1.0.0` runs `.github/workflows/release.yml`, which builds the plugin and publishes
+`Box-of-80s-1.0.0-mpc-sdk.zip` as a GitHub release. `catalog-entry/box-of-80s.json` is the entry for the
+[Open MPC catalogue](https://github.com/open-mpc/mpc-vst-plugins) (copy it to `catalog/plugins/box-of-80s.json` in a PR there).

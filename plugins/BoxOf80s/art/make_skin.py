@@ -4,7 +4,7 @@
     python art/make_skin.py [--sdk PATH_TO_SDK] [--params params.json]
 
 Uses the SDK's gen_ui.py for the four pages (so the JSON shapes stay exactly what the MPC expects) and adds, on the
-ROCKMAN page, the controls drawn on the pedal graphic: two vertical sliders (Volume, Input Gain), the chorus toggle
+PREAMP page, the controls drawn on the pedal graphic: two vertical sliders (Volume, Input Gain), the chorus toggle
 button and the four mode footswitches (a radio group on the Mode parameter).
 Run make_art.py first. The generated skins/ folder is committed; build.py copies it verbatim.
 """
@@ -48,7 +48,7 @@ def extras():
 
 _orig = G.tab_component
 def patched(page, style, extra=()):
-    if page.name == "ROCKMAN":
+    if page.name == "PREAMP":
         extra = list(extra) + extras()
     return _orig(page, style, extra)
 G.tab_component = patched

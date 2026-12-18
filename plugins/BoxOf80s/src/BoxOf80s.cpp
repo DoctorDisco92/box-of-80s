@@ -1,6 +1,6 @@
 // Box of 80s - an MPC insert effect by DoctorDisco92
 //
-//   Rockman-style preamp (CLN1 / CLN2 / EDGE / DIST) + chorus + Hi-Z compensation
+//   80s rack-style preamp (CLN1 / CLN2 / EDGE / DIST) + chorus + Hi-Z compensation
 //   -> dual-echo delay (Halo-style rhythms)
 //   -> stereo reverb with three modes (Nocturne / Spring / Plate)
 //   + strobe-style tuner on the raw input.
@@ -432,8 +432,8 @@ public:
         { mpc::Param p = mpc::floatParam("tuner_cents", "Tuner Cents", -50.0f, 50.0f, 0.0f, "ct", 0); p.automatable = false; addParam(p); }
         { mpc::Param p = mpc::floatParam("tuner_strobe", "Strobe Phase", 0.0f, 1.0f, 0.0f, "", 3); p.automatable = false; addParam(p); }
 
-        addProgram("Rockman Clean", preset({{kMode, 1}, {kGain, 45}, {kChorus, 1}, {kRvbLevel, 18}}));
-        addProgram("Rockman Lead", preset({{kMode, 3}, {kGain, 70}, {kChorus, 1}, {kDlyOn, 1}, {kDlyLevel, 28}, {kRvbLevel, 22}}));
+        addProgram("Clean Chorus", preset({{kMode, 1}, {kGain, 45}, {kChorus, 1}, {kRvbLevel, 18}}));
+        addProgram("Rack Lead", preset({{kMode, 3}, {kGain, 70}, {kChorus, 1}, {kDlyOn, 1}, {kDlyLevel, 28}, {kRvbLevel, 22}}));
         addProgram("Edge Chime", preset({{kMode, 2}, {kGain, 50}, {kChorus, 1}, {kDlyOn, 1}, {kDlyRhythm, 4}, {kDlyLevel, 30}}));
         addProgram("Spring Clean", preset({{kMode, 0}, {kRvbMode, 1}, {kRvbLevel, 35}, {kRvbDecay, 45}}));
     }

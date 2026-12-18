@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build the plugin and publish a GitHub release holding
+# Box-of-80s-<version>-mpc-sdk.zip (Akai SDK one-folder format, the asset the Open MPC catalogue converts).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the MPC Plugin Builder SDK
+        run: git clone --depth 1 https://github.com/inmusic-software/mpc-plugin-builder-sdk.git sdk
+      - name: Build, test and validate
+        run: |
+          mkdir -p sdk/plugins
+          cp -r plugins/BoxOf80s sdk/plugins/BoxOf80s
+          python sdk/tools/build.py sdk/plugins/BoxOf80s
+      - name: Make the SDK zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          OUT="$PWD/Box-of-80s-${VERSION}-mpc-sdk.zip"
+          cd sdk/plugins/BoxOf80s/build
+          cp "$GITHUB_WORKSPACE/LICENSE" "DoctorDisco92 - VST - Box of 80s/LICENSE"
+          zip -r "$OUT" "DoctorDisco92 - VST - Box of 80s"
+          unzip -l "$OUT"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Box-of-80s-*-mpc-sdk.zip \
+            --title "Box of 80s ${GITHUB_REF_NAME#v}" \
+            --notes "MPC effect plugin (MPC OS 3.10.1+, Akai Plugin Builder SDK format). Unzip into your drive's VST2 Plugins folder. See the README for details and caveats."
