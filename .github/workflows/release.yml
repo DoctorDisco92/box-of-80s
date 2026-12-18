@@ -50,3 +50,11 @@ jobs:
           gh release create "$GITHUB_REF_NAME" Box-of-80s-*-mpc-sdk.zip \
             --title "Box of 80s ${GITHUB_REF_NAME#v}" \
             --notes "MPC effect plugin (MPC OS 3.10.1+, Akai Plugin Builder SDK format). Unzip into your drive's VST2 Plugins folder. See the README for details and caveats."
+      - name: Attach to an existing release (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ github.event.inputs.version }}"
+          gh release upload "$TAG" Box-of-80s-*-mpc-sdk.zip --clobber
+          gh release delete-asset "$TAG" box-of-80s.zip --yes || true
